@@ -1,0 +1,10 @@
+@startuml
+title Diagrama de Clases - SmartComedor
+class Beneficiario { -dni : String \n -nombre : String }
+class Insumo { -nombre : String \n -stock : int }
+class Reserva { -dniBeneficiario : String \n -fecha : String \n -comedor : String \n -raciones : int }
+class MenuSemanal { -comedor : String \n -platos : Map<String,String> }
+Beneficiario "1" -- "*" Reserva
+Insumo "1" -- "*" Reserva : consumo? 
+MenuSemanal "1" -- "*" Reserva : puede aplicarse
+@enduml
